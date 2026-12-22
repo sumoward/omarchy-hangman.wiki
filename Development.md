@@ -1,36 +1,51 @@
 # Development
 
-## Running from source
+Python 3.10+, standard library only. There is nothing to install to work
+on the game.
 
-```bash
-git clone https://github.com/sumoward/omarchy-hangman.git
-cd omarchy-hangman
-python3 hangman.py
+## Layout
+
+```text
+omarchy_hangman/
+  __init__.py    version (0.2.0)
+  __main__.py    python3 -m omarchy_hangman
+  words.py       9 offline kid-safe categories (265+ words), difficulty bands, repeat avoidance
+  game.py        pure rules: HangmanGame, Session, LifetimeStats, ANSI colour policy, keyboard strip
+  cli.py         argparse, interactive loop, 2-player mode, --demo, --selftest, --stats
+tests/
+  test_game.py   rules, full-word solve, gallows, colour policy, stats, word lists
+  test_cli.py    demo determinism, selftest, parser, H/Q & solve regression tests
+scripts/launch.sh  open the game in a terminal (Omarchy launcher)
+manifest.json      Omarchy plugin declaration (io.github.sumoward.hangman)
+BarWidget.qml      bar launcher tile passing category/difficulty settings
+wiki/              these pages (mirrored to the GitHub wiki)
 ```
 
-Python 3.10+ and a terminal with Unicode support. No third-party packages are required at runtime (the UI is built on the standard library; if your checkout uses the Textual front-end, `pip install textual`).
+Keep rules in `game.py` free of terminal I/O so they stay unit-testable; CLI
+interaction belongs in `cli.py`.
 
-## Tests
+## Test and verify
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -m py_compile omarchy_hangman/*.py tests/*.py
+python3 -m omarchy_hangman --selftest
+python3 -m omarchy_hangman --demo --seed 10 --category animals --difficulty easy
 ```
 
-CI (`.github/workflows/ci.yml`) runs the test suite, `py_compile` on every Python file, and the game's built-in self-test on Python 3.10–3.13 for pushes to `master`/`main` and pull requests.
+CI (`.github/workflows/ci.yml`) runs these checks on Python 3.10–3.13.
 
-## Project layout
+## Adding words or a category
 
-```
-hangman.py      # game logic and terminal UI
-words/          # categorised word lists
-tests/          # unittest suite
-install.sh      # Omarchy installer (menu entry + launcher)
-assets/         # screenshots and icon
-wiki/           # source for these wiki pages
-```
+Edit `WORD_LISTS` in `omarchy_hangman/words.py`: `(WORD, "hint")` pairs,
+A–Z only, kid-safe, no duplicates within a category, and a spread of
+lengths so easy/medium/hard all have words. Tests enforce the shape.
+A new category key automatically appears in `--category` choices and
+`--list-categories`.
 
-## Contributing
+## Releasing
 
-Issues and pull requests welcome. Please run the tests before opening a PR, and keep new word lists alphabetised.
-
-Back to [Home](Home).
+1. Update `version` in `pyproject.toml`, `manifest.json`, and
+   `omarchy_hangman/__init__.py`.
+2. Update `CHANGELOG.md` and `wiki/`.
+3. Tag `vX.Y.Z` and publish.

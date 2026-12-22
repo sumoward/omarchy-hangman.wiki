@@ -1,22 +1,34 @@
 # Omarchy Hangman
 
-A polished terminal hangman game for [Omarchy](https://omarchy.org). Guess the word letter by letter before the gallows is complete, build streaks, and beat your best score.
-
-## Pages
-
-- [Playing](Playing) — categories, difficulties, hints, streaks and keyboard controls
-- [Development](Development) — running from source, tests, and project layout
+Terminal Hangman for Omarchy: offline, kid-safe categories, difficulty
+levels, ASCII gallows, visual A–Z keyboard, full-word solve, two-player
+pass-and-play mode, hints, and persistent local stats/streaks. Python
+standard library only — no dependencies, no network.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/sumoward/omarchy-hangman.git
 cd omarchy-hangman
-./install.sh
+python3 -m omarchy_hangman
 ```
 
-Then press **Super + Space** and search for "Hangman", or run `hangman` in a terminal.
+Or, as an Omarchy plugin, click the bar tile (`BarWidget.qml`) or run the launcher:
 
-## Licence
+```bash
+./scripts/launch.sh --category animals --difficulty easy
+```
 
-MIT. See [LICENSE](https://github.com/sumoward/omarchy-hangman/blob/master/LICENSE).
+## Pages
+
+- [Playing](Playing) — rules, controls, 9 categories, full-word solve, 2-player mode, stats.
+- [Development](Development) — layout, tests, demo/selftest, adding words.
+
+## Verify an install (headless)
+
+```bash
+python3 -m omarchy_hangman --selftest   # selftest: PASS
+python3 -m omarchy_hangman --demo --seed 10 --category animals --difficulty easy
+```
+
+Licence: MIT, Copyright (c) 2026 Brian Ward.

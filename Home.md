@@ -1,6 +1,11 @@
-# omarchy-hangman
+# Omarchy Hangman
 
-Terminal Hangman for [Omarchy](https://omarchy.org) — a classic word game in a polished TUI, built for Hyprland desktops.
+A polished terminal hangman game for [Omarchy](https://omarchy.org). Guess the word letter by letter before the gallows is complete, build streaks, and beat your best score.
+
+## Pages
+
+- [Playing](Playing) — categories, difficulties, hints, streaks and keyboard controls
+- [Development](Development) — running from source, tests, and project layout
 
 ## Quick start
 
@@ -10,21 +15,8 @@ cd omarchy-hangman
 ./install.sh
 ```
 
-Then launch **Hangman** from the Omarchy menu (Super + Space → search "Hangman"), or run:
-
-```bash
-hangman
-```
-
-## Pages
-
-- [[Playing]] — modes, difficulty, hints, streaks and controls
-- [[Development]] — running from source, tests, and project layout
-
-## Screenshots
-
-See the `assets/` folder in the repository for screenshots of the start screen, gameplay, and the win screen.
+Then press **Super + Space** and search for "Hangman", or run `hangman` in a terminal.
 
 ## Licence
 
-MIT — see `LICENSE` in the repository.
+MIT. See [LICENSE](https://github.com/sumoward/omarchy-hangman/blob/master/LICENSE).

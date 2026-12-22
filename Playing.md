@@ -1,39 +1,31 @@
 # Playing
 
-## Starting a game
+## The goal
 
-Launch Hangman from the Omarchy menu or run `hangman`. On the start screen choose:
+Guess the hidden word one letter at a time. Correct guesses reveal every occurrence of that letter; wrong guesses add a part to the gallows. Complete the word before the figure is finished to win.
 
-- **Mode** — Classic (single word) or Endless (keep playing for a streak)
-- **Difficulty** — Easy (9 wrong guesses), Normal (6), Hard (4)
-- **Category** — one of the built-in word lists, or Random
+## Categories and difficulty
 
-Press **Enter** to start.
+On the start screen, choose:
 
-## Guessing
-
-- Type a letter to guess it. Correct letters fill in every occurrence.
-- Wrong guesses draw the next stage of the figure and are listed on screen.
-- You cannot repeat a guess — already-guessed letters are ignored.
+- **Category** — e.g. animals, technology, geography, or *Mixed* for everything
+- **Difficulty** — *Easy*, *Normal* or *Hard*. Harder difficulties allow fewer wrong guesses and favour longer, less common words.
 
 ## Hints
 
-- Press `?` for a hint. The first hint shows the category clue; further hints reveal a letter.
-- Using a hint costs points, so a clean solve scores higher.
+Press `h` during a game for a hint. Hints reveal a letter, but they cost points, so a clean solve scores more.
 
-## Scoring and streaks
+## Streaks and score
 
-- Score depends on difficulty, remaining guesses, and hints used.
-- In Endless mode your current streak and best streak are tracked between rounds.
+Winning consecutive games builds a **streak** and increases your score multiplier. Your best streak and high score are saved between sessions.
 
-## Keys
+## Keyboard controls
 
 | Key | Action |
 | --- | --- |
 | `a`–`z` | Guess a letter |
-| `?` | Hint |
-| `Enter` | Start / confirm |
-| `Esc` | Back to menu |
-| `q` | Quit |
+| `h` | Hint |
+| `n` | New game (after a round ends) |
+| `q` / `Esc` | Quit |
 
-Back to [[Home]].
+Back to [Home](Home).
